@@ -129,6 +129,17 @@ def missing_close_label(year: dict) -> str:
     return format_month_ranges(year["missing_full_close"])
 
 
+def weekly_snapshot(dataset: dict) -> bool:
+    """Month-end 车市扫描 articles also contribute the final weekly snapshot."""
+    kind = dataset["period"]["kind"]
+    if kind == "month_to_date":
+        return True
+    if kind != "month":
+        return False
+    title = (dataset.get("source") or {}).get("title") or ""
+    return "车市扫描" in title
+
+
 def build_year(
     year: int,
     items: list[tuple[str, dict]],
@@ -152,7 +163,7 @@ def build_year(
         for _, dataset in items
         if dataset.get("period", {}).get("end", "").startswith(f"{year}-")
     ]
-    weekly = [dataset for dataset in datasets if dataset["period"]["kind"] == "month_to_date"]
+    weekly = [dataset for dataset in datasets if weekly_snapshot(dataset)]
     monthly = [dataset for dataset in datasets if dataset["period"]["kind"] == "month"]
     reference_months = [
         int(dataset["period"]["end"][5:7]) for dataset in monthly_references

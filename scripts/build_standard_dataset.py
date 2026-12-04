@@ -8,7 +8,9 @@ The standard table keeps the user-facing shape:
 Rows are grouped by 快照日期. Each weekly snapshot has three rows:
 current week, month-to-date, and year-to-date. The first week of a month
 has only two rows (current week and year-to-date), because current week is
-identical to month-to-date.
+identical to month-to-date. Month-end 车市扫描 articles keep their monthly
+close kind in the audit layer, but also enter the weekly table as the final
+snapshot of that month.
 
 Only passenger retail and NEV retail are included; wholesale, penetration
 and production stay in the JSON audit layer.
@@ -110,10 +112,21 @@ def make_row(
     }
 
 
+def weekly_snapshot(item: dict) -> bool:
+    """Month-end 车市扫描 articles are both monthly closes and the final weekly snapshot."""
+    kind = item["period"].get("kind")
+    if kind == "month_to_date":
+        return True
+    if kind != "month":
+        return False
+    title = (item.get("source") or {}).get("title") or ""
+    return "车市扫描" in title
+
+
 def build_rows(items: list[dict]) -> list[dict[str, str]]:
     groups: dict[str, list[dict]] = {}
     for item in items:
-        if item["period"].get("kind") != "month_to_date":
+        if not weekly_snapshot(item):
             continue
         groups.setdefault(item["period"]["start"], []).append(item)
 

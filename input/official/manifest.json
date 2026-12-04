@@ -1,24 +1,21 @@
 {
-  "generated_at": "2026-11-26T11:03:46",
+  "generated_at": "2026-12-04T01:09:31Z",
   "source": "https://www.cpcaauto.com/news.php?types=csjd&anid=128&nid=21",
   "start": "2024-01-07",
   "end": "2024-01-07",
   "stats": {
-    "listed": 140,
-    "selected": 1,
     "fetched": 1,
     "extracted": 1,
     "parsed": 1,
-    "month": 0,
-    "week": 1,
-    "failed": 0,
-    "duplicate_periods": 0
+    "month": 1,
+    "week": 0,
+    "failed": 0
   },
   "cumulative": {
-    "articles": 140,
-    "parsed": 140,
-    "periods": 140,
-    "month": 32,
+    "articles": 141,
+    "parsed": 141,
+    "periods": 141,
+    "month": 33,
     "week": 108,
     "extract_failed": 0,
     "parse_failed": 0,
@@ -26,6 +23,26 @@
     "duplicate_period": 0
   },
   "articles": [
+    {
+      "article_id": "4403",
+      "url": "https://www.cpcaauto.com/newslist.php?types=csjd&id=4403",
+      "title": "【周度分析】车市扫描(20261123-1130)",
+      "list_date": "2026-12-03",
+      "week_range": "2026-11-23~2026-11-30",
+      "week_start": "2026-11-23",
+      "week_end": "2026-11-30",
+      "published_at": "2026-12-03 22:28:40",
+      "published_date": "2026-12-03",
+      "fetched_at": "2026-12-04T01:09:31Z",
+      "status": "parsed",
+      "error": null,
+      "raw_path": "input/official/raw/4403.html",
+      "block_path": "input/official/blocks/2026-11-30.md",
+      "content_hash": "43abad68f6704711e0c038b3b967d4b883b7029d5ae6c50248132456e1d7a6f3",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "kind": "month"
+    },
     {
       "article_id": "4396",
       "url": "https://www.cpcaauto.com/newslist.php?types=csjd&id=4396",
