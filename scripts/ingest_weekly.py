@@ -105,10 +105,10 @@ def parse_metric(sentence: str) -> dict[str, float | None]:
         # Month-end articles often use "环比" for the previous-month comparison.
         vs_match = re.search(r"环比(?!上周)(下降|增长|降)([0-9.]+)%", sentence)
     ytd_value_match = re.search(
-        r"今年以来.*?([0-9][0-9,]*\.?[0-9]*)\s*万辆", sentence
+        r"今年(?:以来|累计).*?([0-9][0-9,]*\.?[0-9]*)\s*万辆", sentence
     )
     ytd_yoy_match = re.search(
-        r"今年以来.*?同比[^，。；]*?(下降|增长|降)([0-9.]+)%", sentence
+        r"今年(?:以来|累计).*?同比[^，。；]*?(下降|增长|降)([0-9.]+)%", sentence
     )
 
     def number(match: re.Match[str] | None) -> float | None:
